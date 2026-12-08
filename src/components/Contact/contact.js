@@ -1,54 +1,28 @@
 import React, { useEffect, useRef, useState } from "react";
 import "./contact.css";
-import HTML from "../../assets/htmllogo.png";
-import CSS from "../../assets/csslogo.png";
-import JS from "../../assets/jslogo.png";
-import PG from "../../assets/postgresqllogo.png";
-import Expressjs from "../../assets/expressjslogo.png";
-import Sequelize from "../../assets/sequelizelogo.png";
-import Vue from "../../assets/vuejslogo.png";
-import ReactJS from "../../assets/reactjslogo.png";
-import NodeJS from "../../assets/nodejslogo.png";
-import MongoDB from "../../assets/mongodblogo.png";
-import Jquery from "../../assets/jquerylogo.png";
-import Jest from "../../assets/jestlogo.png";
-import Tailwind from "../../assets/tailwindlogo.png";
-import Redux from "../../assets/reduxlogo.png";
-import Redis from "../../assets/redislogo.png";
-import Pinia from "../../assets/pinialogo.png";
-import GraphQL from "../../assets/graphqllogo.png";
-import Bootstrap from "../../assets/bootstraplogo.png";
-import Apollo from "../../assets/apollologo.png";
 import LinkedinIcon from "../../assets/linkedinIcon.png";
 import GithubIcon from "../../assets/githubIcon.png";
 import emailjs from "@emailjs/browser";
 import Swal from "sweetalert";
 import Reveal from "../Reveal/Reveal";
+import skillsData from "../../data/skills.json";
 
-const skillIcons = [
-  { img: HTML, alt: "HTML" },
-  { img: CSS, alt: "CSS" },
-  { img: JS, alt: "JavaScript" },
-  { img: PG, alt: "PostgreSQL" },
-  { img: Expressjs, alt: "Express.js" },
-  { img: Sequelize, alt: "Sequelize" },
-  { img: Vue, alt: "Vue.js" },
-  { img: ReactJS, alt: "React.js" },
-  { img: NodeJS, alt: "Node.js" },
-  { img: Jquery, alt: "jQuery" },
-  { img: Jest, alt: "Jest" },
-  { img: Redis, alt: "Redis" },
-  { img: Pinia, alt: "Pinia" },
-  { img: Redux, alt: "Redux" },
-  { img: Tailwind, alt: "Tailwind CSS" },
-  { img: Bootstrap, alt: "Bootstrap" },
-  { img: MongoDB, alt: "MongoDB" },
-  { img: Apollo, alt: "Apollo" },
-  { img: GraphQL, alt: "GraphQL" },
-];
+// Resolves an icon filename (as stored in src/data/skills.json) to its
+// webpack-processed URL. Picks up any file present in src/assets/skills at
+// build time, including ones added later by the CMS tool (see /cms/index.html).
+const skillAssetImages = require.context("../../assets/skills", false, /\.(webp|png|jpe?g)$/);
+const resolveSkillImage = (filename) => skillAssetImages(`./${filename}`);
+
+const skillIcons = skillsData.map((item) => ({
+  ...item,
+  img: resolveSkillImage(item.img),
+}));
+
+const CONTACT_EMAIL = "fatahillah.2239@gmail.com";
 
 const Contact = () => {
   const form = useRef();
+  const [sending, setSending] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
@@ -59,6 +33,7 @@ const Contact = () => {
 
   const sendEmail = (e) => {
     e.preventDefault();
+    setSending(true);
 
     emailjs
       .sendForm(
@@ -80,8 +55,15 @@ const Contact = () => {
         },
         (error) => {
           console.log(error.text);
+          Swal({
+            title: "Message not sent",
+            text: `Something went wrong. Please email me directly at ${CONTACT_EMAIL}.`,
+            icon: "error",
+            button: "OK",
+          });
         }
-      );
+      )
+      .finally(() => setSending(false));
   };
 
   const marqueeIcons = reducedMotion ? skillIcons : [...skillIcons, ...skillIcons];
@@ -92,10 +74,9 @@ const Contact = () => {
         <Reveal as="h1" className="contactPageTitle">
           My Skills
         </Reveal>
-        <Reveal as="p" className="clientDesc" delay={0.1}>
-          I have built proficiency in various technologies and tools throughout
-          my journey. Below are some of the key components of my technical
-          expertise, including the tech stack and tools I am proficient in:
+        <Reveal as="p" className="clientsDesc" delay={0.1}>
+          The languages, frameworks, and tools I've worked with across web,
+          mobile, data, and hardware projects.
         </Reveal>
         <Reveal className="marqueeViewport" delay={0.2}>
           <div className={`marqueeTrack ${reducedMotion ? "marqueeStatic" : ""}`}>
@@ -113,36 +94,55 @@ const Contact = () => {
           Contact Me
         </Reveal>
         <Reveal as="span" className="contactDesc" delay={0.1}>
-          Please fill out the form below to discuss any work opportunities
+          Have a project or role in mind? Send a message below, or email me
+          directly at{" "}
+          <a className="contactEmail" href={`mailto:${CONTACT_EMAIL}`}>
+            {CONTACT_EMAIL}
+          </a>
+          .
         </Reveal>
         <Reveal delay={0.2}>
         <form className="contactForm" ref={form} onSubmit={sendEmail}>
-          <input
-            type="text"
-            className="name"
-            placeholder="Your Name or Your Company"
-            name="from_name"
-          ></input>
-          <input
-            type="email"
-            className="email"
-            placeholder="Your Email"
-            name="from_email"
-          ></input>
-          <textarea
-            className="msg"
-            name="message"
-            rows="5"
-            placeholder="Your Message"
-          ></textarea>
-          <button type="submit" value="Send" className="submitBtn">
-            Submit
+          <label className="formField">
+            <span className="formLabel">Name or company</span>
+            <input
+              type="text"
+              className="formInput"
+              placeholder="Jane Doe / Acme Corp"
+              name="from_name"
+              autoComplete="name"
+              required
+            />
+          </label>
+          <label className="formField">
+            <span className="formLabel">Email</span>
+            <input
+              type="email"
+              className="formInput"
+              placeholder="you@example.com"
+              name="from_email"
+              autoComplete="email"
+              required
+            />
+          </label>
+          <label className="formField">
+            <span className="formLabel">Message</span>
+            <textarea
+              className="formInput"
+              name="message"
+              rows="5"
+              placeholder="Tell me a bit about your project or role"
+              required
+            />
+          </label>
+          <button type="submit" className="submitBtn" disabled={sending}>
+            {sending ? "Sending..." : "Send Message"}
           </button>
           <div className="links">
-            <a href="https://www.linkedin.com/in/fatahillah-8a8664170/?originalSubdomain=id">
+            <a href="https://www.linkedin.com/in/fatahillah-8a8664170/?originalSubdomain=id" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
               <img src={LinkedinIcon} alt="Linkedin" className="link" />
             </a>
-            <a href="https://github.com/TeslaboyS39">
+            <a href="https://github.com/TeslaboyS39" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
               <img src={GithubIcon} alt="Github" className="link" />
             </a>
           </div>

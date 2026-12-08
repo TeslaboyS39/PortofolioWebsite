@@ -1,0 +1,21 @@
+[
+  { "img": "htmllogo.png", "alt": "HTML" },
+  { "img": "csslogo.png", "alt": "CSS" },
+  { "img": "jslogo.png", "alt": "JavaScript" },
+  { "img": "postgresqllogo.png", "alt": "PostgreSQL" },
+  { "img": "expressjslogo.png", "alt": "Express.js" },
+  { "img": "sequelizelogo.png", "alt": "Sequelize" },
+  { "img": "vuejslogo.png", "alt": "Vue.js" },
+  { "img": "reactjslogo.png", "alt": "React.js" },
+  { "img": "nodejslogo.png", "alt": "Node.js" },
+  { "img": "jquerylogo.png", "alt": "jQuery" },
+  { "img": "jestlogo.png", "alt": "Jest" },
+  { "img": "redislogo.png", "alt": "Redis" },
+  { "img": "pinialogo.png", "alt": "Pinia" },
+  { "img": "reduxlogo.png", "alt": "Redux" },
+  { "img": "tailwindlogo.png", "alt": "Tailwind CSS" },
+  { "img": "bootstraplogo.png", "alt": "Bootstrap" },
+  { "img": "mongodblogo.png", "alt": "MongoDB" },
+  { "img": "apollologo.png", "alt": "Apollo" },
+  { "img": "graphqllogo.png", "alt": "GraphQL" }
+]

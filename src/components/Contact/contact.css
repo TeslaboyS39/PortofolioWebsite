@@ -1,5 +1,4 @@
 #contactPage {
-    min-height: calc(100vh - 4rem);
     width: 100vw;
     max-width: 60rem;
     margin: 0 auto;
@@ -18,6 +17,8 @@
 .clientsDesc{
     font-weight: 300;
     font-size: 1rem;
+    max-width: 45rem;
+    margin: 0 auto;
 }
 
 .marqueeViewport {
@@ -70,17 +71,31 @@
 }
 
 #clients{
-    padding: 2rem;
+    /* Without an explicit width, #contactPage's align-items:center lets this size to the
+       marquee's content (~64rem), overflowing phones and zooming the whole page out. */
+    width: 100%;
+    box-sizing: border-box;
+    padding: var(--section-gap, 4rem) 2rem 0;
+}
+
+#contact {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: var(--section-gap, 4rem) 1rem 1rem;
 }
 
 .contactDesc {
-    padding: 1rem;
-    font-size: medium;
+    display: block;
+    max-width: 40rem;
+    padding: 0 1rem 1rem;
+    font-size: 1rem;
     font-weight: 300;
 }
 
 .contactForm {
-    margin: 1rem;
+    margin: 0.5rem 0;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -89,31 +104,84 @@
     max-width: 60rem;
 }
 
-.name, .email, .msg {
-    font-size: medium;
+.contactEmail {
+    color: rgb(59, 127, 245);
+    font-weight: 400;
+    text-decoration: underline;
+    text-underline-offset: 0.2rem;
+    word-break: break-word;
+}
+
+.contactEmail:hover {
+    color: white;
+}
+
+.formField {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
     width: 100%;
     max-width: 40rem;
-    margin: 0.5rem;
-    padding: 0.5rem 1rem;
+    margin: 0.5rem 0;
+    text-align: left;
+}
+
+.formLabel {
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.formInput {
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 300;
+    width: 100%;
+    padding: 0.75rem 1rem;
     color: white;
-    border: none;
-    border-radius: 0.5rem;
-    background: rgb(40, 40, 40);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 0.6rem;
+    background: rgba(255, 255, 255, 0.06);
+    transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    resize: vertical;
+}
+
+.formInput::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.formInput:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.formInput:focus {
+    outline: none;
+    border-color: rgb(59, 127, 245);
+    background: rgba(255, 255, 255, 0.09);
+    box-shadow: 0 0 0 3px rgba(59, 127, 245, 0.3);
 }
 
 .submitBtn {
     background: white;
     border: none;
-    border-radius: 0.5rem;
-    margin: 2rem;
-    padding: 0.75rem 3.5rem;
+    border-radius: 2rem;
+    margin: 1.5rem 0 2rem;
+    padding: 0.75rem 2.5rem;
+    font: inherit;
+    font-size: 0.95rem;
+    color: #333;
     transition: all 0.3s ease;
 }
 
-.submitBtn:hover {
-    background: rgb(59, 127, 245); /* Warna latar berubah saat dihover */
-    color: white; /* Warna teks berubah saat dihover */
+.submitBtn:hover:not(:disabled) {
+    background: rgb(59, 127, 245);
+    color: white;
     cursor: pointer;
+}
+
+.submitBtn:disabled {
+    opacity: 0.6;
+    cursor: wait;
 }
 
 .links {
@@ -131,10 +199,17 @@
 .clientImgContainer {
     position: relative;
     flex: 0 0 auto;
-    width: 9rem;
-    margin: 0 0.25rem;
+    width: 6.5rem;
+    margin: 0 0.5rem;
     padding: 0.25rem;
   }
+
+@media screen and (max-width: 585px) {
+    .clientImgContainer {
+        width: 4.5rem;
+        margin: 0 0.35rem;
+    }
+}
   
   .overlay {
     position: absolute;
@@ -147,7 +222,10 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.5rem;
+    font-size: 0.8rem;
+    text-align: center;
+    line-height: 1.2;
+    border-radius: 0.5rem;
     opacity: 0;
     transition: opacity 0.3s;
   }

@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Portfolio CMS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+  body { background: rgb(30, 30, 30); color: white; padding: 2rem; }
+  h1 { font-size: 1.75rem; margin-bottom: 0.25rem; }
+  h2 { font-size: 1.2rem; margin-bottom: 1rem; }
+  .sub { color: rgba(255,255,255,0.6); font-size: 0.9rem; margin-bottom: 1.5rem; }
+  button { cursor: pointer; font: inherit; border: none; border-radius: 0.5rem; padding: 0.6rem 1.2rem; background: rgb(59,127,245); color: white; }
+  button:hover { background: rgb(84, 146, 255); }
+  button.secondary { background: rgba(255,255,255,0.1); }
+  button.secondary:hover { background: rgba(255,255,255,0.18); }
+  button.danger { background: rgb(200,60,60); }
+  button.danger:hover { background: rgb(225,80,80); }
+  button:disabled { opacity: 0.4; cursor: not-allowed; }
+  .status { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; color: rgba(255,255,255,0.6); }
+  .status.ok { color: rgb(110, 220, 140); }
+  .status.err { color: rgb(230, 110, 110); }
+  .panel { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 1rem; padding: 1.5rem; margin-bottom: 1.5rem; }
+  .item { display: flex; gap: 1rem; align-items: center; padding: 0.75rem; border-radius: 0.75rem; background: rgba(255,255,255,0.04); margin-bottom: 0.75rem; }
+  .item img { width: 4.5rem; height: 3.4rem; object-fit: cover; border-radius: 0.4rem; background: rgba(255,255,255,0.1); flex-shrink: 0; }
+  .item.iconItem img { object-fit: contain; padding: 0.3rem; }
+  .item .meta { flex: 1; min-width: 0; }
+  .item .meta .name { font-weight: 600; }
+  .item .meta .url, .item .meta .desc { font-size: 0.8rem; color: rgba(255,255,255,0.55); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .item .actions { display: flex; gap: 0.4rem; flex-shrink: 0; flex-wrap: wrap; }
+  .item .actions button { padding: 0.4rem 0.7rem; font-size: 0.85rem; }
+  form.editForm { display: grid; gap: 0.75rem; }
+  form.editForm label { font-size: 0.85rem; color: rgba(255,255,255,0.7); display: block; margin-bottom: 0.25rem; }
+  form.editForm input[type=text], form.editForm textarea { width: 100%; padding: 0.6rem 0.8rem; border-radius: 0.5rem; border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.06); color: white; font: inherit; }
+  form.editForm textarea { min-height: 4rem; resize: vertical; }
+  .hint { font-size: 0.78rem; color: rgba(255,255,255,0.45); margin-top: 0.35rem; }
+  .hidden { display: none !important; }
+  .previewImg { width: 100%; max-width: 16rem; border-radius: 0.5rem; margin-top: 0.5rem; display: block; }
+  .formActions { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.5rem; }
+  #unsupported { background: rgba(220, 80, 80, 0.15); border: 1px solid rgba(220,80,80,0.4); padding: 1rem 1.25rem; border-radius: 0.75rem; margin-bottom: 1.5rem; }
+  .tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .tabBtn { background: transparent; border-radius: 0.5rem 0.5rem 0 0; padding: 0.7rem 1.2rem; color: rgba(255,255,255,0.6); }
+  .tabBtn:hover { background: rgba(255,255,255,0.06); color: white; }
+  .tabBtn.active { background: rgba(255,255,255,0.08); color: white; border-bottom: 2px solid rgb(59,127,245); }
+  .tabPage { display: none; }
+  .tabPage.active { display: block; }
+  .roleRow { display: flex; gap: 0.5rem; margin-bottom: 0.5rem; }
+  .roleRow input { flex: 1; }
+</style>
+</head>
+<body>
+  <h1>Portfolio CMS</h1>
+  <p class="sub">Tool lokal buat kelola konten portfolio — terpisah total dari kode React, gak perlu sentuh JSX. Harus dijalankan lewat local server (Live Server dkk), bukan dibuka langsung dari file — dan browsernya harus Chrome/Edge.</p>
+
+  <div id="unsupported" class="hidden">
+    Browser ini gak support File System Access API. Buka pakai Chrome atau Edge, dan pastikan diakses lewat <code>http://localhost</code> (mis. VS Code Live Server), bukan <code>file://</code>.
+  </div>
+
+  <div class="formActions" style="margin-bottom: 2rem;">
+    <button id="btnOpenRoot">Buka folder project (root PortofolioWebsite)</button>
+    <span class="status" id="statusRoot">belum dibuka</span>
+  </div>
+
+  <div id="app" class="hidden">
+    <div class="tabs">
+      <button class="tabBtn active" data-tab="home">Home</button>
+      <button class="tabBtn" data-tab="portfolio">My Portfolio</button>
+      <button class="tabBtn" data-tab="skills">My Skills</button>
+    </div>
+
+    <!-- HOME TAB -->
+    <div class="tabPage active" id="tab-home">
+      <div class="panel">
+        <h2>Home / Intro section</h2>
+        <form class="editForm" id="homeForm">
+          <div>
+            <label>Nama</label>
+            <input type="text" id="homeName" required />
+          </div>
+          <div>
+            <label>Role / jabatan (efek ketik bergantian) — minimal 1</label>
+            <div id="roleList"></div>
+            <button type="button" class="secondary" id="btnAddRole">+ Tambah role</button>
+          </div>
+          <div>
+            <label>Paragraf perkenalan</label>
+            <textarea id="homeParagraph" required></textarea>
+          </div>
+          <div class="formActions">
+            <button type="submit">Simpan ke intro.json</button>
+            <span class="status" id="statusHomeSave"></span>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- PORTFOLIO TAB -->
+    <div class="tabPage" id="tab-portfolio">
+      <div class="panel">
+        <h2>Tambah project baru</h2>
+        <form class="editForm" id="portfolioAddForm">
+          <div>
+            <label>Nama project</label>
+            <input type="text" id="pfName" required />
+          </div>
+          <div>
+            <label>Link GitHub / repo</label>
+            <input type="text" id="pfUrl" />
+            <div class="hint">Kosongkan kalau repo private — modal akan menampilkan label "Private repository".</div>
+          </div>
+          <div>
+            <label>Link live demo (opsional)</label>
+            <input type="text" id="pfDemo" placeholder="https://..." />
+          </div>
+          <div>
+            <label>Deskripsi (muncul di modal detail)</label>
+            <textarea id="pfDesc"></textarea>
+          </div>
+          <div>
+            <label>Tech stack / tags (pisahkan dengan koma)</label>
+            <input type="text" id="pfTags" placeholder="React, Express, PostgreSQL" />
+            <div class="hint">Muncul sebagai chip di modal detail & di label hover kartu.</div>
+          </div>
+          <div>
+            <label>Screenshot (otomatis di-resize & dikonversi ke WebP)</label>
+            <input type="file" id="pfImage" accept="image/*" required />
+            <img id="pfPreview" class="previewImg hidden" alt="Preview" />
+            <div class="hint">Otomatis di-resize max lebar 960px dan disimpan sebagai .webp ke src/assets/portfolio/.</div>
+          </div>
+          <div class="formActions">
+            <button type="submit">Tambah ke daftar</button>
+          </div>
+        </form>
+      </div>
+      <div class="panel">
+        <h2>Daftar project (<span id="pfCount">0</span>)</h2>
+        <div id="pfList"></div>
+        <div class="formActions">
+          <button id="btnSavePortfolio" class="secondary">Simpan perubahan ke portfolio.json</button>
+          <span class="status" id="statusPortfolioSave"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SKILLS TAB -->
+    <div class="tabPage" id="tab-skills">
+      <div class="panel">
+        <h2>Tambah skill / tech icon baru</h2>
+        <form class="editForm" id="skillAddForm">
+          <div>
+            <label>Nama teknologi (jadi label di bawah icon)</label>
+            <input type="text" id="skName" required />
+          </div>
+          <div>
+            <label>Icon (otomatis dikonversi ke WebP)</label>
+            <input type="file" id="skImage" accept="image/*" required />
+            <img id="skPreview" class="previewImg hidden" alt="Preview" />
+            <div class="hint">Disimpan ke src/assets/skills/. Icon sebaiknya gambar persegi dengan background transparan.</div>
+          </div>
+          <div class="formActions">
+            <button type="submit">Tambah ke daftar</button>
+          </div>
+        </form>
+      </div>
+      <div class="panel">
+        <h2>Daftar skill (<span id="skCount">0</span>)</h2>
+        <div id="skList"></div>
+        <div class="formActions">
+          <button id="btnSaveSkills" class="secondary">Simpan perubahan ke skills.json</button>
+          <span class="status" id="statusSkillsSave"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  if (!window.showDirectoryPicker) {
+    document.getElementById("unsupported").classList.remove("hidden");
+    document.getElementById("btnOpenRoot").disabled = true;
+  }
+
+  const el = (id) => document.getElementById(id);
+
+  // ---------- shared utils ----------
+  function slugify(str) {
+    return str.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "") || "item";
+  }
+
+  function resizeToWebp(file, maxWidth = 960, quality = 0.85) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, maxWidth / img.width);
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("toBlob failed"))), "image/webp", quality);
+      };
+      img.onerror = reject;
+      img.src = URL.createObjectURL(file);
+    });
+  }
+
+  async function writeFileToDir(dirHandle, filename, blob) {
+    const fileHandle = await dirHandle.getFileHandle(filename, { create: true });
+    const writable = await fileHandle.createWritable();
+    await writable.write(blob);
+    await writable.close();
+  }
+
+  async function readPreviewUrl(dirHandle, filename) {
+    try {
+      const fileHandle = await dirHandle.getFileHandle(filename);
+      const file = await fileHandle.getFile();
+      return URL.createObjectURL(file);
+    } catch {
+      return "";
+    }
+  }
+
+  async function getNestedDir(root, path, create = false) {
+    let handle = root;
+    for (const part of path.split("/")) {
+      handle = await handle.getDirectoryHandle(part, { create });
+    }
+    return handle;
+  }
+
+  async function getNestedFile(root, path, create = false) {
+    const parts = path.split("/");
+    const filename = parts.pop();
+    const dir = await getNestedDir(root, parts.join("/"), create);
+    return dir.getFileHandle(filename, { create });
+  }
+
+  async function readJson(fileHandle) {
+    const file = await fileHandle.getFile();
+    const text = await file.text();
+    return text.trim() ? JSON.parse(text) : [];
+  }
+
+  async function writeJson(fileHandle, data) {
+    const writable = await fileHandle.createWritable();
+    await writable.write(JSON.stringify(data, null, 2) + "\n");
+    await writable.close();
+  }
+
+  function flashStatus(elm, text, ok = true) {
+    elm.textContent = text;
+    elm.classList.toggle("ok", ok);
+    elm.classList.toggle("err", !ok);
+    if (ok) setTimeout(() => { elm.textContent = ""; }, 3000);
+  }
+
+  // ---------- tabs ----------
+  document.querySelectorAll(".tabBtn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tabBtn").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll(".tabPage").forEach((p) => p.classList.remove("active"));
+      btn.classList.add("active");
+      el("tab-" + btn.dataset.tab).classList.add("active");
+    });
+  });
+
+  // ---------- root folder + handles ----------
+  let rootHandle = null;
+  let introFileHandle, portfolioFileHandle, portfolioDirHandle, skillsFileHandle, skillsDirHandle;
+
+  el("btnOpenRoot").addEventListener("click", async () => {
+    try {
+      rootHandle = await window.showDirectoryPicker();
+      introFileHandle = await getNestedFile(rootHandle, "src/data/intro.json");
+      portfolioFileHandle = await getNestedFile(rootHandle, "src/data/portfolio.json");
+      portfolioDirHandle = await getNestedDir(rootHandle, "src/assets/portfolio");
+      skillsFileHandle = await getNestedFile(rootHandle, "src/data/skills.json");
+      skillsDirHandle = await getNestedDir(rootHandle, "src/assets/skills");
+
+      el("statusRoot").textContent = `dibuka: ${rootHandle.name}`;
+      el("statusRoot").classList.add("ok");
+      el("app").classList.remove("hidden");
+
+      await loadHome();
+      await loadPortfolio();
+      await loadSkills();
+    } catch (err) {
+      if (err.name !== "AbortError") {
+        alert("Gagal buka folder. Pastikan kamu pilih folder ROOT project (yang isinya ada folder src/, public/, package.json). Detail: " + err.message);
+      }
+    }
+  });
+
+  // ================= HOME =================
+  let roleValues = [];
+
+  function renderRoles() {
+    const list = el("roleList");
+    list.innerHTML = "";
+    roleValues.forEach((val, i) => {
+      const row = document.createElement("div");
+      row.className = "roleRow";
+      const input = document.createElement("input");
+      input.type = "text";
+      input.value = val;
+      input.addEventListener("input", () => { roleValues[i] = input.value; });
+      row.appendChild(input);
+      if (roleValues.length > 1) {
+        const rm = document.createElement("button");
+        rm.type = "button";
+        rm.className = "danger";
+        rm.textContent = "Hapus";
+        rm.onclick = () => { roleValues.splice(i, 1); renderRoles(); };
+        row.appendChild(rm);
+      }
+      list.appendChild(row);
+    });
+  }
+
+  el("btnAddRole").addEventListener("click", () => {
+    roleValues.push("");
+    renderRoles();
+  });
+
+  async function loadHome() {
+    const data = await readJson(introFileHandle);
+    el("homeName").value = data.name || "";
+    el("homeParagraph").value = data.paragraph || "";
+    roleValues = Array.isArray(data.roles) && data.roles.length ? [...data.roles] : [""];
+    renderRoles();
+  }
+
+  el("homeForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const data = {
+      name: el("homeName").value.trim(),
+      roles: roleValues.map((r) => r.trim()).filter(Boolean),
+      paragraph: el("homeParagraph").value.trim(),
+    };
+    if (!data.roles.length) data.roles = ["Systems Analyst"];
+    try {
+      await writeJson(introFileHandle, data);
+      flashStatus(el("statusHomeSave"), "Tersimpan ✓");
+    } catch (err) {
+      flashStatus(el("statusHomeSave"), "Gagal: " + err.message, false);
+    }
+  });
+
+  // ================= PORTFOLIO =================
+  let portfolioItems = [];
+
+  async function uniqueFilename(base, existingList) {
+    let filename = `${base}.webp`;
+    let n = 2;
+    const existing = new Set(existingList.map((i) => i.img));
+    while (existing.has(filename)) {
+      filename = `${base}-${n}.webp`;
+      n++;
+    }
+    return filename;
+  }
+
+  async function loadPortfolio() {
+    portfolioItems = await readJson(portfolioFileHandle);
+    renderPortfolio();
+  }
+
+  function parseTags(str) {
+    return str.split(",").map((t) => t.trim()).filter(Boolean);
+  }
+
+  function renderPortfolio() {
+    const list = el("pfList");
+    list.innerHTML = "";
+    el("pfCount").textContent = portfolioItems.length;
+    portfolioItems.forEach((item, i) => {
+      const row = document.createElement("div");
+      row.className = "item";
+
+      const img = document.createElement("img");
+      img.alt = item.name;
+      readPreviewUrl(portfolioDirHandle, item.img).then((url) => { if (url) img.src = url; });
+
+      const meta = document.createElement("div");
+      meta.className = "meta";
+      meta.innerHTML = `<div class="name">${item.name}</div><div class="url">${item.url || "(private repo)"}</div>${item.demo ? `<div class="url">Demo: ${item.demo}</div>` : ""}<div class="url">${(item.tags || []).join(" · ")}</div><div class="desc">${item.description || ""}</div>`;
+
+      const actions = document.createElement("div");
+      actions.className = "actions";
+
+      const upBtn = document.createElement("button");
+      upBtn.className = "secondary"; upBtn.textContent = "↑"; upBtn.disabled = i === 0;
+      upBtn.onclick = () => { [portfolioItems[i-1], portfolioItems[i]] = [portfolioItems[i], portfolioItems[i-1]]; renderPortfolio(); };
+
+      const downBtn = document.createElement("button");
+      downBtn.className = "secondary"; downBtn.textContent = "↓"; downBtn.disabled = i === portfolioItems.length - 1;
+      downBtn.onclick = () => { [portfolioItems[i+1], portfolioItems[i]] = [portfolioItems[i], portfolioItems[i+1]]; renderPortfolio(); };
+
+      const editBtn = document.createElement("button");
+      editBtn.className = "secondary"; editBtn.textContent = "Edit";
+      editBtn.onclick = () => {
+        const name = prompt("Nama project:", item.name);
+        if (name === null) return;
+        const url = prompt("Link GitHub / repo (kosongkan kalau private):", item.url || "");
+        if (url === null) return;
+        const demo = prompt("Link live demo (opsional):", item.demo || "");
+        if (demo === null) return;
+        const tagsRaw = prompt("Tech stack / tags (pisahkan dengan koma):", (item.tags || []).join(", "));
+        if (tagsRaw === null) return;
+        const description = prompt("Deskripsi:", item.description || "");
+        if (description === null) return;
+        const updated = { ...item, name, url: url.trim(), tags: parseTags(tagsRaw), description };
+        if (demo.trim()) updated.demo = demo.trim(); else delete updated.demo;
+        portfolioItems[i] = updated;
+        renderPortfolio();
+      };
+
+      // Overwrites the existing image file in place (same filename), so portfolio.json doesn't change.
+      const imgBtn = document.createElement("button");
+      imgBtn.className = "secondary"; imgBtn.textContent = "Ganti gambar";
+      imgBtn.onclick = () => {
+        const picker = document.createElement("input");
+        picker.type = "file"; picker.accept = "image/*";
+        picker.onchange = async () => {
+          const file = picker.files[0];
+          if (!file) return;
+          const webpBlob = await resizeToWebp(file, 960);
+          await writeFileToDir(portfolioDirHandle, item.img, webpBlob);
+          renderPortfolio();
+        };
+        picker.click();
+      };
+
+      const delBtn = document.createElement("button");
+      delBtn.className = "danger"; delBtn.textContent = "Hapus";
+      delBtn.onclick = () => {
+        if (confirm(`Hapus "${item.name}"? (file gambar gak ikut kehapus dari folder, cuma dilepas dari daftar)`)) {
+          portfolioItems.splice(i, 1);
+          renderPortfolio();
+        }
+      };
+
+      actions.append(upBtn, downBtn, editBtn, imgBtn, delBtn);
+      row.append(img, meta, actions);
+      list.appendChild(row);
+    });
+  }
+
+  el("pfImage").addEventListener("change", () => {
+    const file = el("pfImage").files[0];
+    const preview = el("pfPreview");
+    if (file) { preview.src = URL.createObjectURL(file); preview.classList.remove("hidden"); }
+    else preview.classList.add("hidden");
+  });
+
+  el("portfolioAddForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const name = el("pfName").value.trim();
+    const url = el("pfUrl").value.trim();
+    const description = el("pfDesc").value.trim() || "Deskripsi project ini belum diisi.";
+    const demo = el("pfDemo").value.trim();
+    const tags = parseTags(el("pfTags").value);
+    const file = el("pfImage").files[0];
+    if (!name || !file) return;
+
+    const filename = await uniqueFilename(slugify(name), portfolioItems);
+    const webpBlob = await resizeToWebp(file, 960);
+    await writeFileToDir(portfolioDirHandle, filename, webpBlob);
+
+    portfolioItems.push({ img: filename, name, url, ...(demo && { demo }), tags, description });
+    renderPortfolio();
+    el("portfolioAddForm").reset();
+    el("pfPreview").classList.add("hidden");
+  });
+
+  el("btnSavePortfolio").addEventListener("click", async () => {
+    try {
+      await writeJson(portfolioFileHandle, portfolioItems);
+      flashStatus(el("statusPortfolioSave"), "Tersimpan ✓");
+    } catch (err) {
+      flashStatus(el("statusPortfolioSave"), "Gagal: " + err.message, false);
+    }
+  });
+
+  // ================= SKILLS =================
+  let skillItems = [];
+
+  async function loadSkills() {
+    skillItems = await readJson(skillsFileHandle);
+    renderSkills();
+  }
+
+  function renderSkills() {
+    const list = el("skList");
+    list.innerHTML = "";
+    el("skCount").textContent = skillItems.length;
+    skillItems.forEach((item, i) => {
+      const row = document.createElement("div");
+      row.className = "item iconItem";
+
+      const img = document.createElement("img");
+      img.alt = item.alt;
+      readPreviewUrl(skillsDirHandle, item.img).then((url) => { if (url) img.src = url; });
+
+      const meta = document.createElement("div");
+      meta.className = "meta";
+      meta.innerHTML = `<div class="name">${item.alt}</div>`;
+
+      const actions = document.createElement("div");
+      actions.className = "actions";
+
+      const upBtn = document.createElement("button");
+      upBtn.className = "secondary"; upBtn.textContent = "↑"; upBtn.disabled = i === 0;
+      upBtn.onclick = () => { [skillItems[i-1], skillItems[i]] = [skillItems[i], skillItems[i-1]]; renderSkills(); };
+
+      const downBtn = document.createElement("button");
+      downBtn.className = "secondary"; downBtn.textContent = "↓"; downBtn.disabled = i === skillItems.length - 1;
+      downBtn.onclick = () => { [skillItems[i+1], skillItems[i]] = [skillItems[i], skillItems[i+1]]; renderSkills(); };
+
+      const editBtn = document.createElement("button");
+      editBtn.className = "secondary"; editBtn.textContent = "Edit";
+      editBtn.onclick = () => {
+        const alt = prompt("Nama teknologi:", item.alt);
+        if (alt === null) return;
+        skillItems[i] = { ...item, alt };
+        renderSkills();
+      };
+
+      const delBtn = document.createElement("button");
+      delBtn.className = "danger"; delBtn.textContent = "Hapus";
+      delBtn.onclick = () => {
+        if (confirm(`Hapus "${item.alt}"? (file icon gak ikut kehapus dari folder, cuma dilepas dari daftar)`)) {
+          skillItems.splice(i, 1);
+          renderSkills();
+        }
+      };
+
+      actions.append(upBtn, downBtn, editBtn, delBtn);
+      row.append(img, meta, actions);
+      list.appendChild(row);
+    });
+  }
+
+  el("skImage").addEventListener("change", () => {
+    const file = el("skImage").files[0];
+    const preview = el("skPreview");
+    if (file) { preview.src = URL.createObjectURL(file); preview.classList.remove("hidden"); }
+    else preview.classList.add("hidden");
+  });
+
+  el("skillAddForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const alt = el("skName").value.trim();
+    const file = el("skImage").files[0];
+    if (!alt || !file) return;
+
+    const filename = await uniqueFilename(slugify(alt), skillItems);
+    const webpBlob = await resizeToWebp(file, 256);
+    await writeFileToDir(skillsDirHandle, filename, webpBlob);
+
+    skillItems.push({ img: filename, alt });
+    renderSkills();
+    el("skillAddForm").reset();
+    el("skPreview").classList.add("hidden");
+  });
+
+  el("btnSaveSkills").addEventListener("click", async () => {
+    try {
+      await writeJson(skillsFileHandle, skillItems);
+      flashStatus(el("statusSkillsSave"), "Tersimpan ✓");
+    } catch (err) {
+      flashStatus(el("statusSkillsSave"), "Gagal: " + err.message, false);
+    }
+  });
+</script>
+</body>
+</html>

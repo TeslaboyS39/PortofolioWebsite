@@ -4,6 +4,7 @@ import photo from "../../assets/photo.webp";
 import photob from "../../assets/photob.webp";
 import { Link } from "react-scroll";
 import btnImg from "../../assets/hire.png";
+import introData from "../../data/intro.json";
 
 const Intro = () => {
   const [textIndex, setTextIndex] = useState(0);
@@ -13,10 +14,7 @@ const Intro = () => {
   const bgFrontRef = useRef(null);
   const scrollLagRef = useRef(0);
   const mouseOffsetRef = useRef({ x: 0, y: 0 });
-  const texts = useMemo(
-    () => ["Systems Analyst", "Full-Stack Developer", "Hardware & Software Enthusiast"],
-    []
-  );
+  const texts = useMemo(() => introData.roles, []);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -97,17 +95,14 @@ const Intro = () => {
       <div className="introContent">
         <span className="hello">Hello,</span>
         <span className="introText">
-          I'm <span className="introName">Fatah</span>
+          I'm <span className="introName">{introData.name}</span>
           <br />
           <span className="introRole">
             {texts[textIndex].slice(0, charIndex) +
               (charIndex < texts[textIndex].length ? " " : "")}
           </span>
         </span>
-        <p className="introPara">
-          Full-stack developer turned systems analyst, passionate about tech
-          across software and hardware-integrated systems.
-        </p>
+        <p className="introPara">{introData.paragraph}</p>
         <Link>
           <Link to="contact" smooth={true} duration={500}>
             <button className="btn">

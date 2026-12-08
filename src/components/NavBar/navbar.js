@@ -27,18 +27,18 @@ const Navbar = () => {
           to="skills"
           spy={true}
           smooth={true}
-          offset={-80}
+          offset={-24}
           duration={500}
           className="desktopMenuListItem"
         >
-          About
+          What I Do
         </Link>
         <Link
           activeClass="active"
           to="works"
           spy={true}
           smooth={true}
-          offset={-47}
+          offset={-24}
           duration={500}
           className="desktopMenuListItem"
         >
@@ -49,7 +49,7 @@ const Navbar = () => {
           to="clients"
           spy={true}
           smooth={true}
-          offset={-35}
+          offset={-24}
           duration={500}
           className="desktopMenuListItem"
         >
@@ -92,19 +92,19 @@ const Navbar = () => {
           to="skills"
           spy={true}
           smooth={true}
-          offset={-80}
+          offset={-24}
           duration={500}
           className="listItem"
           onClick={() => setShowMenu(false)}
         >
-          About
+          What I Do
         </Link>
         <Link
           activeClass="active"
           to="works"
           spy={true}
           smooth={true}
-          offset={-47}
+          offset={-24}
           duration={500}
           className="listItem"
           onClick={() => setShowMenu(false)}
@@ -116,7 +116,7 @@ const Navbar = () => {
           to="clients"
           spy={true}
           smooth={true}
-          offset={-35}
+          offset={-24}
           duration={500}
           className="listItem"
           onClick={() => setShowMenu(false)}

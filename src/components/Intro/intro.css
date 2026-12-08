@@ -85,24 +85,62 @@
     height: 1rem;
 }
 
+/* Soft fade where the photo meets the next section, instead of a hard crop at #intro's bottom edge. */
+#intro::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 7rem;
+    background: linear-gradient(to bottom, rgba(30, 30, 30, 0), rgb(30, 30, 30));
+    pointer-events: none;
+}
+
+/* Tablet/phone: text sits in the top half, photo is anchored to the bottom half and
+   fades in underneath it, so the two never overlap. */
 @media screen and (max-width:840px) {
+    #intro {
+        height: auto;
+        min-height: calc(100svh - 5rem);
+    }
     .bg{
-        right: -10vw;
+        top: auto;
+        bottom: 0;
+        right: 50%;
+        transform: translateX(50%);
+        height: 58%;
+        max-width: none;
+        margin-top: 0;
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 30%, black 100%);
+        mask-image: linear-gradient(to bottom, transparent 0%, black 30%, black 100%);
     }
     .introContent{
-        font-size: 10vw;
+        position: relative;
+        z-index: 1;
+        height: auto;
+        min-height: calc(100svh - 5rem);
+        width: 100%;
         max-width: none;
+        justify-content: flex-start;
+        padding: 2.5rem 1.5rem 0;
+        font-size: 10vw;
+    }
+    .introContent::after {
+        /* reserves the photo's area below the text */
+        content: "";
+        flex: 1 0 52vh;
     }
     .hello{
         font-size: 4.5vw;
     }
     .introRole{
         font-size: 5vw;
+        min-height: 1.4em;
     }
-}
-
-@media screen and (max-width:480px) {
-    .bg{
-        right: -20vw;
+    .introPara{
+        font-size: 0.95rem;
+        letter-spacing: 0.5px;
+        max-width: 32rem;
     }
 }

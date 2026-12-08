@@ -20,27 +20,56 @@ const ProjectModal = ({ item, onClose }) => {
         className="modalContent"
         role="dialog"
         aria-modal="true"
-        aria-label={item.name}
+        aria-labelledby="modalTitle"
         onClick={(e) => e.stopPropagation()}
       >
-        <button className="modalClose" onClick={onClose} aria-label="Close">
-          &times;
-        </button>
-        <img
-          src={item.img}
-          alt={`Screenshot of the ${item.name} project`}
-          className="modalImg"
-        />
-        <h3 className="modalTitle">{item.name}</h3>
-        <p className="modalDesc">{item.description}</p>
-        <a
-          className="modalLink"
-          href={item.url}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          View on GitHub ↗
-        </a>
+        <div className="modalHeader">
+          <h3 className="modalTitle" id="modalTitle">{item.name}</h3>
+          <button className="modalClose" onClick={onClose} aria-label="Close">
+            &times;
+          </button>
+        </div>
+        <div className="modalBody">
+          <img
+            src={item.img}
+            alt={`Screenshot of the ${item.name} project`}
+            className="modalImg"
+          />
+          {item.tags?.length > 0 && (
+            <ul className="modalTags" aria-label="Tech stack">
+              {item.tags.map((tag) => (
+                <li key={tag} className="modalTag">
+                  {tag}
+                </li>
+              ))}
+            </ul>
+          )}
+          <p className="modalDesc">{item.description}</p>
+          <div className="modalLinks">
+            {item.demo && (
+              <a
+                className="modalLink"
+                href={item.demo}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Live Demo ↗
+              </a>
+            )}
+            {item.url ? (
+              <a
+                className={item.demo ? "modalLink modalLinkSecondary" : "modalLink"}
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View on GitHub ↗
+              </a>
+            ) : (
+              <span className="modalPrivate">Private repository</span>
+            )}
+          </div>
+        </div>
       </div>
     </div>
   );

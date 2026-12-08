@@ -1,0 +1,194 @@
+[
+  {
+    "img": "crm-msf.webp",
+    "name": "MSF CRM — Fleet Customer CRM",
+    "url": "",
+    "tags": [
+      "JavaScript",
+      "Tailwind CSS",
+      "Supabase",
+      "Cloudflare Pages Functions"
+    ],
+    "description": "A single-page CRM for a fleet management (FMS) business: a dashboard with pipeline, revenue and fleet KPIs, a drag-and-drop Kanban pipeline of customer stages, customer, fleet unit and sales records, per-customer tasks, a FullCalendar timeline of installations and due dates, CSV/JSON/PNG exports, and configurable stage and status colors with light and dark themes. Built with vanilla JavaScript and Tailwind CSS on a Supabase (PostgreSQL) backend, accessed through a Cloudflare Pages Functions proxy so database credentials stay server-side."
+  },
+  {
+    "img": "ims-fms.webp",
+    "name": "IMS-FMS — Telematics Inventory",
+    "url": "",
+    "demo": "https://ims-fms.pages.dev/",
+    "tags": [
+      "JavaScript",
+      "Tailwind CSS",
+      "SheetJS",
+      "localStorage"
+    ],
+    "description": "An inventory management system for fleet telematics hardware: telematics devices, CAN adapters, SIM cards, MDVRs and ADAS/DMS cameras. Assets can be bound into installed sets under compatibility rules (bidirectional links), and every change to status, condition, location or links is kept in a per-asset audit trail. Includes a stock dashboard, search and filters, JSON backup/restore and Excel export. Runs fully in the browser with vanilla JavaScript and Tailwind CSS: no backend and no build step."
+  },
+  {
+    "img": "elevation-finder-pro.webp",
+    "name": "Elevation Finder Pro",
+    "url": "https://github.com/TeslaboyS39/elevation-finder",
+    "tags": [
+      "JavaScript",
+      "Chart.js",
+      "Open-Meteo API"
+    ],
+    "description": "A one-page tool for verifying raw FMS coordinate data: paste coordinates straight from Excel to get per-segment and cumulative Haversine distances, flag duplicate points, and pull per-point elevation (Open-Meteo / SRTM) with an exportable elevation profile chart. Invalid rows are reported with reasons instead of silently dropped, and results copy back to Excel in one click. Static HTML/CSS/JS (ES modules) — no build step, no backend, no API key."
+  },
+  {
+    "img": "w-checker.webp",
+    "name": "W-Checker",
+    "url": "https://github.com/TeslaboyS39/w-checker",
+    "tags": [
+      "JavaScript",
+      "MapLibre",
+      "Open-Meteo API"
+    ],
+    "description": "Hourly forecast and historical weather checker for mine sites. A single date range is automatically split between the Open-Meteo Forecast and Historical APIs and merged, with a synced location picker (place search, lat/lon, or draggable map marker), hourly/daily/weekly/monthly aggregation, rainfall and wind summaries, and Excel-ready tables. Bilingual (ID/EN), light/dark theme, no backend."
+  },
+  {
+    "img": "vms-vehicle-monitoring-system.webp",
+    "name": "VMS — Vehicle Monitoring System",
+    "url": "https://github.com/TeslaboyS39/bike-tracker",
+    "tags": [
+      "JavaScript",
+      "Leaflet",
+      "File System Access API"
+    ],
+    "description": "A zero-install, browser-based fleet monitoring app. Covers master data (vehicles, drivers, licenses with expiry alerts, map-drawn geofences) and operations: GPX/KML route tracking with speed/gear/harshness views, riding-score analysis, fuel logs with actual-vs-theoretical consumption reports, maintenance scheduling by date and odometer, and spare-part wear tracking. Data stays local — in browser storage or a picked folder via the File System Access API."
+  },
+  {
+    "img": "sgh-gv-3d-bin-packing.webp",
+    "name": "SGH-GV 3D Bin Packing",
+    "url": "https://github.com/TeslaboyS39/sgh-gv_bp",
+    "tags": [
+      "JavaScript",
+      "Three.js",
+      "Chart.js"
+    ],
+    "description": "A novel bin packing approach for single-container warehouse packing that combines strided grid-search with gravity validation, so every placed item is physically supported. Includes an interactive Three.js 3D visualizer, container presets (pallet, 20ft container), a GA optimizer, and comparative benchmarks against FFD, BFD, and layer heuristics."
+  },
+  {
+    "img": "agv-forklift-sim.webp",
+    "name": "AGV Forklift Sim",
+    "url": "https://github.com/TeslaboyS39/agv-forklift_sim",
+    "tags": [
+      "JavaScript",
+      "Three.js",
+      "Hybrid A*"
+    ],
+    "description": "A single-page 3D simulation of an AGV forklift in a warehouse. The pallet layout is generated from warehouse, AGV, and pallet parameters, then you drive the AGV with rear-wheel steering, collision detection, and mass-aware load capacity to pick, move, and stack pallets by Row-Bay-Level address. An autonomous mode plans routes with Hybrid A* and follows them with pure pursuit and two-stage docking. Built with Three.js and plain ES modules, no build step or backend."
+  },
+  {
+    "img": "shiftlens.webp",
+    "name": "ShiftLens",
+    "url": "https://github.com/TeslaboyS39/shiftlens",
+    "tags": [
+      "JavaScript",
+      "Computer Vision",
+      "Canvas"
+    ],
+    "description": "A computer-vision browser app that detects a manual car's gear position from video of the gear stick. After a one-time per-gear calibration, it uses a background-aware discriminative ZNCC score plus a joint coherence prior to identify the engaged gear frame-by-frame in real time. Runs 100% offline with no server and no dependencies."
+  },
+  {
+    "img": "retro-kanban-tracker.webp",
+    "name": "Retro Kanban Tracker",
+    "url": "https://github.com/TeslaboyS39/kanban-todo-retro",
+    "tags": [
+      "Electron",
+      "Node.js",
+      "Chart.js"
+    ],
+    "description": "A retro 90s-style Kanban desktop app built with Electron and Node.js. Drag-and-drop tasks across To Do / In Progress / Completed / Halted columns with urgency, category, and deadline; view Chart.js statistics; export tasks with a floppy-disk animation. Ships with Windows 95, DOS, and VGA themes, a boot-sequence login, and user authentication."
+  },
+  {
+    "img": "web1.webp",
+    "name": "Bluebird Clone",
+    "url": "https://github.com/TeslaboyS39/BluebirdClone",
+    "tags": [
+      "Next.js",
+      "Tailwind CSS",
+      "Google Maps API",
+      "Stripe"
+    ],
+    "description": "A full-stack clone of the Bluebird online taxi app built with Next.js 13 and React. Styled with Tailwind CSS, it integrates the Google Maps API for real-time location and driver tracking, and Stripe for secure ride payments."
+  },
+  {
+    "img": "web2.webp",
+    "name": "EMS Basic Website",
+    "url": "https://github.com/TeslaboyS39/EMS-Basic-Website",
+    "tags": [
+      "Vue.js",
+      "Express",
+      "PostgreSQL"
+    ],
+    "description": "An Employee Management System for managing company staff, with a dedicated feature that reminds HR administrators of employee contracts nearing expiration. Built with Vue.js on the front end, Express on the back end, and PostgreSQL as the database."
+  },
+  {
+    "img": "web3.webp",
+    "name": "SQR Mobile App",
+    "url": "https://github.com/TeslaboyS39/SQR-mobile-App-fp",
+    "tags": [
+      "React Native"
+    ],
+    "description": "SQR (Sustainable Qurban and Reforestation) — a React Native mobile app that combines online qurban (sacrificial animal) sales with a reforestation program."
+  },
+  {
+    "img": "web4.webp",
+    "name": "Uniqless",
+    "url": "https://github.com/TeslaboyS39/Uniqless",
+    "tags": [
+      "React",
+      "Express",
+      "React Native",
+      "GraphQL",
+      "MongoDB"
+    ],
+    "description": "An apparel online shop with an admin CMS for managing products and a customer-facing storefront, built with React and an Express REST API. A companion mobile version, Uniqueless (github.com/TeslaboyS39/Uniqueless), takes it further with a military-style catalog built in React Native and Apollo GraphQL, backed by Express.js and MongoDB microservices."
+  },
+  {
+    "img": "web5.webp",
+    "name": "LebahGanteng",
+    "url": "https://github.com/TeslaboyS39/LebahGanteng-CMS",
+    "tags": [
+      "Vue.js",
+      "Express",
+      "PostgreSQL"
+    ],
+    "description": "An IMDb-inspired movie catalog split into two apps: an admin CMS for managing the catalog and a public client site for browsing it (client repo: github.com/TeslaboyS39/LebahGanteng-Client). Both are built with Vue.js on the front end, Express as the backend framework, and PostgreSQL as the database. An earlier beta of the CMS was built with jQuery, Ajax, and Sequelize."
+  },
+  {
+    "img": "portal.webp",
+    "name": "Portal",
+    "url": "https://github.com/TeslaboyS39/Portal",
+    "tags": [
+      "EJS",
+      "Express",
+      "Sequelize",
+      "PostgreSQL"
+    ],
+    "description": "A private financial (cash-flow) management website in a monolithic architecture, rendered server-side with EJS templates, an Express back end, Sequelize ORM, and PostgreSQL (database ERD shown)."
+  },
+  {
+    "img": "web6.webp",
+    "name": "IndoZZ1",
+    "url": "https://github.com/TeslaboyS39/IndoZZ1",
+    "tags": [
+      "HTML",
+      "Bootstrap",
+      "JavaScript"
+    ],
+    "description": "A single-page ticket registration website in a monolithic architecture, built with HTML, Bootstrap for styling, and vanilla JavaScript for DOM manipulation."
+  },
+  {
+    "img": "heater-magnetic-stirrer.webp",
+    "name": "Heater & Magnetic Stirrer",
+    "url": "https://github.com/TeslaboyS39/HMSZ1",
+    "tags": [
+      "Arduino",
+      "PID Control",
+      "Embedded C++"
+    ],
+    "description": "Arduino firmware for a microcontroller-based integrated heater and magnetic stirrer for material synthesis (final project). Reads plate temperature from a MAX6675 thermocouple and drives the heater through an opto-triac with zero-cross detection under PID control, measures dual-motor RPM via encoders, and shows temperature, setpoint, and speed on two I2C LCDs."
+  }
+]
