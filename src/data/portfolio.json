@@ -70,14 +70,15 @@
   },
   {
     "img": "agv-forklift-sim.webp",
-    "name": "AGV Forklift Sim",
+    "name": "Forkcast — AGV Forklift & Warehouse Shift Simulation",
     "url": "https://github.com/TeslaboyS39/agv-forklift_sim",
     "tags": [
       "JavaScript",
       "Three.js",
-      "Hybrid A*"
+      "Hybrid A*",
+      "Fleet Simulation"
     ],
-    "description": "A single-page 3D simulation of an AGV forklift in a warehouse. The pallet layout is generated from warehouse, AGV, and pallet parameters, then you drive the AGV with rear-wheel steering, collision detection, and mass-aware load capacity to pick, move, and stack pallets by Row-Bay-Level address. An autonomous mode plans routes with Hybrid A* and follows them with pure pursuit and two-stage docking. Built with Three.js and plain ES modules, no build step or backend."
+    "description": "A single-page 3D simulation for planning AGV forklift operations in a warehouse. The slot and aisle layout is generated from warehouse, AGV and pallet parameters, then reshaped with aisles, racks, zones and charging stations. A fleet of up to six AGVs runs a full shift of inbound trucks, putaway, picking and outbound orders, with Hybrid A* route planning, traffic rules, a battery model and automatic charging. The shift report covers throughput, utilization and lead times, plus a cost and ROI estimate against a manual forklift team. Built with Three.js and plain ES modules, no build step or backend."
   },
   {
     "img": "shiftlens.webp",
@@ -159,7 +160,7 @@
   },
   {
     "img": "portal.webp",
-    "name": "Portal",
+    "name": "Portal — Personal Finance & Cash-Flow Analytics",
     "url": "https://github.com/TeslaboyS39/Portal",
     "tags": [
       "EJS",
@@ -167,7 +168,7 @@
       "Sequelize",
       "PostgreSQL"
     ],
-    "description": "A private financial (cash-flow) management website in a monolithic architecture, rendered server-side with EJS templates, an Express back end, Sequelize ORM, and PostgreSQL (database ERD shown)."
+    "description": "A multi-user personal finance web app for tracking cash flow across accounts and transfers. It offers an overview with balance, savings rate and runway, analytics that detect recurring bills and write plain-language findings, category budgets with spending pace, and envelope-style savings goals. Transactions have full CRUD with CSV export, and a one-click importer brings in Fast Budget backups. Server-rendered with EJS on Express, Sequelize and PostgreSQL, with hand-drawn SVG charts, light and dark themes, and English and Indonesian interfaces."
   },
   {
     "img": "web6.webp",
