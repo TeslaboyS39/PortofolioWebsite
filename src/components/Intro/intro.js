@@ -2,7 +2,7 @@ import React, { useState, useEffect, useMemo, useRef } from "react";
 import "./intro.css";
 import photo from "../../assets/photo.webp";
 import photob from "../../assets/photob.webp";
-import { Link } from "react-scroll";
+import { scroller } from "react-scroll";
 import btnImg from "../../assets/hire.png";
 import introData from "../../data/intro.json";
 
@@ -103,14 +103,14 @@ const Intro = () => {
           </span>
         </span>
         <p className="introPara">{introData.paragraph}</p>
-        <Link>
-          <Link to="contact" smooth={true} duration={500}>
-            <button className="btn">
-              <img src={btnImg} alt="" className="btnImg" />
-              Hire Me
-            </button>
-          </Link>
-        </Link>
+        <button
+          type="button"
+          className="btn"
+          onClick={() => scroller.scrollTo("contact", { smooth: true, duration: 500 })}
+        >
+          <img src={btnImg} alt="" className="btnImg" />
+          Hire Me
+        </button>
       </div>
       <img ref={bgBackRef} src={photo} alt="Profile" className="bg bgBack" />
       <img ref={bgFrontRef} src={photob} alt="" className="bg bgFront" />

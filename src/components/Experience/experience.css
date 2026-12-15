@@ -1,0 +1,412 @@
+#experience {
+    width: 100vw;
+    max-width: 65rem;
+    margin: 0 auto;
+    padding: var(--section-gap) 2rem 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.expTitle {
+    font-size: 3rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.expDesc {
+    font-weight: 300;
+    font-size: 1rem;
+    max-width: 45rem;
+}
+
+/* Lane colors, as "r, g, b" so they can be used with any alpha. */
+.lane-software    { --lane: 59, 127, 245; }
+.lane-business    { --lane: 240, 166, 60; }
+.lane-engineering { --lane: 45, 196, 160; }
+
+/* ---------- career map ---------- */
+
+.careerMap {
+    width: 100%;
+    margin-top: 2rem;
+    padding: 1rem 1rem 0.75rem;
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: left;
+}
+
+.careerScroll {
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+.careerPlot {
+    position: relative;
+}
+
+/* Track bands: a faint rail per track, label pinned to the left edge. */
+.careerLane {
+    position: absolute;
+    left: 0;
+    right: 0;
+}
+
+.careerLane + .careerLane {
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.careerLaneLabel {
+    position: sticky;
+    left: 0;
+    display: inline-block;
+    margin-top: 0.4rem;
+    padding: 0.1rem 0.5rem;
+    border-radius: 0.35rem;
+    background: rgb(36, 36, 36);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgb(var(--lane));
+}
+
+.careerLine {
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.careerLine path {
+    fill: none;
+    stroke-width: 4;
+    stroke-linecap: round;
+}
+
+.careerStop {
+    stop-color: rgb(var(--lane));
+}
+
+/* A station: the dot on the line, its name underneath. */
+.careerStation {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 0.2rem;
+    border: none;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
+
+.careerDot {
+    position: relative;
+    width: 1.5rem;
+    height: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.careerDot::before {
+    content: "";
+    width: 0.9rem;
+    height: 0.9rem;
+    border-radius: 50%;
+    background: rgb(36, 36, 36);
+    border: 3px solid rgb(var(--lane));
+    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.careerStation:hover .careerDot::before {
+    transform: scale(1.2);
+}
+
+.careerStation.isSibling .careerDot::before {
+    background: rgba(var(--lane), 0.45);
+}
+
+.careerStation.isSelected .careerDot::before {
+    transform: scale(1.35);
+    background: rgb(var(--lane));
+    box-shadow: 0 0 0 4px rgba(var(--lane), 0.25), 0 0 16px rgba(var(--lane), 0.6);
+}
+
+/* The current role keeps a soft pulse around its station. */
+.careerStation.isLive .careerDot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    animation: careerPulse 1.8s ease-out infinite;
+}
+
+@keyframes careerPulse {
+    0%   { box-shadow: 0 0 0 0 rgba(var(--lane), 0.7); }
+    100% { box-shadow: 0 0 0 0.6rem rgba(var(--lane), 0); }
+}
+
+.careerStationName {
+    margin-top: 0.3rem;
+    font-size: 0.7rem;
+    font-weight: 500;
+    line-height: 1.25;
+    text-align: center;
+    opacity: 0.7;
+    transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.careerStation:hover .careerStationName,
+.careerStation.isSibling .careerStationName {
+    opacity: 0.9;
+}
+
+.careerStation.isSelected .careerStationName {
+    opacity: 1;
+    color: rgb(var(--lane));
+}
+
+.careerStation:focus-visible {
+    outline: none;
+}
+
+.careerStation:focus-visible .careerDot::before {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+
+/* Vertical (phone) layout: tracks are columns, names sit beside the dots. */
+.careerPlot.isVertical .careerLane + .careerLane {
+    border-top: none;
+    border-left: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.careerPlot.isVertical .careerLaneLabel {
+    position: static;
+    display: block;
+    margin: 0;
+    padding: 0.2rem 0.4rem;
+    background: none;
+    font-size: 0.6rem;
+    line-height: 1.3;
+    text-align: center;
+}
+
+.careerPlot.isVertical .careerStation {
+    padding: 0;
+    align-items: center;
+}
+
+.careerPlot.isVertical .careerDot {
+    flex: 0 0 auto;
+}
+
+.careerPlot.isVertical .careerStationName {
+    margin: 0 0.35rem;
+    text-align: left;
+}
+
+.careerPlot.isVertical .careerStation[style*="row-reverse"] .careerStationName {
+    text-align: right;
+}
+
+.careerHint {
+    margin-top: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 300;
+    opacity: 0.55;
+}
+
+/* ---------- detail card ---------- */
+
+.careerDetail {
+    width: 100%;
+    margin-top: 1rem;
+    padding: 1.5rem 1.75rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 1.5rem 2rem;
+    text-align: left;
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-left: 4px solid rgb(var(--lane));
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    animation: careerFade 0.35s ease;
+}
+
+@keyframes careerFade {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.careerDetailLane {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgb(var(--lane));
+}
+
+.careerDetailTitle {
+    margin-top: 0.3rem;
+    font-size: 1.4rem;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.careerDetailCompany {
+    margin-top: 0.2rem;
+    font-weight: 500;
+    opacity: 0.9;
+}
+
+.careerDetailMeta {
+    margin-top: 0.25rem;
+    font-size: 0.8rem;
+    font-weight: 300;
+    opacity: 0.65;
+}
+
+/* Role progression within one company, newest on top. */
+.careerLadder {
+    list-style: none;
+    margin-top: 1rem;
+    position: relative;
+}
+
+.careerLadder::before {
+    content: "";
+    position: absolute;
+    left: 0.3rem;
+    top: 0.6rem;
+    bottom: 0.6rem;
+    width: 2px;
+    background: rgba(var(--lane), 0.35);
+}
+
+.careerStep {
+    position: relative;
+    width: 100%;
+    padding: 0.35rem 0 0.35rem 1.3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
+    border: none;
+    color: white;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 0.2s ease;
+}
+
+.careerStep::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 50%;
+    transform: translateY(-50%);
+    background: rgb(30, 30, 30);
+    border: 2px solid rgba(var(--lane), 0.7);
+}
+
+.careerStep:hover {
+    opacity: 0.9;
+}
+
+.careerStep.isSelected {
+    opacity: 1;
+}
+
+.careerStep.isSelected::before {
+    background: rgb(var(--lane));
+    border-color: rgb(var(--lane));
+}
+
+.careerStepTitle {
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.careerStepPeriod {
+    flex: 0 0 auto;
+    font-size: 0.75rem;
+    font-weight: 300;
+}
+
+.careerHighlights {
+    margin-left: 1.1rem;
+    font-size: 0.9rem;
+    font-weight: 300;
+    line-height: 1.55;
+}
+
+.careerHighlights li + li {
+    margin-top: 0.4rem;
+}
+
+.careerHighlights li::marker {
+    color: rgb(var(--lane));
+}
+
+.careerTags {
+    list-style: none;
+    margin-top: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.careerTag {
+    padding: 0.2rem 0.65rem;
+    border-radius: 2rem;
+    font-size: 0.75rem;
+    background: rgba(var(--lane), 0.14);
+    border: 1px solid rgba(var(--lane), 0.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .careerStation.isLive .careerDot::after,
+    .careerDetail {
+        animation: none;
+    }
+}
+
+@media screen and (max-width: 720px) {
+    .careerDetail {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media screen and (max-width: 585px) {
+    #experience {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .careerMap {
+        padding: 1rem 1rem 0.5rem;
+    }
+
+    .careerDetail {
+        padding: 1.25rem;
+    }
+
+    .careerDetailTitle {
+        font-size: 1.15rem;
+    }
+
+    .careerStep {
+        flex-direction: column;
+        gap: 0;
+    }
+}

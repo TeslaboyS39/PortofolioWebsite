@@ -70,7 +70,7 @@ const Contact = () => {
 
   return (
     <section id="contactPage">
-      <div id="clients">
+      <div id="mySkills">
         <Reveal as="h1" className="contactPageTitle">
           My Skills
         </Reveal>

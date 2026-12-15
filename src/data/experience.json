@@ -1,0 +1,142 @@
+{
+  "lanes": [
+    { "id": "software", "label": "Software & Systems" },
+    { "id": "business", "label": "Business & Operations" },
+    { "id": "engineering", "label": "Engineering & Research" }
+  ],
+  "entries": [
+    {
+      "company": "Motor Sights International",
+      "lane": "software",
+      "meta": "Jakarta, Indonesia · On-site",
+      "roles": [
+        { "title": "System Analyst", "short": "System Analyst", "start": "2025-11", "end": null },
+        { "title": "Technical Lead", "short": "Tech Lead", "start": "2025-07", "end": "2025-11" },
+        { "title": "Software and Robotics Engineer", "short": "SW & Robotics", "start": "2025-01", "end": "2025-07" }
+      ],
+      "highlights": [
+        "Developed and integrated WMS, WCS and ERP systems to streamline warehouse workflows.",
+        "Implemented AGV functionality for automated material handling.",
+        "Delivered scalable smart warehouse solutions with cross-functional teams, from development to deployment and maintenance."
+      ],
+      "tags": ["WMS", "WCS", "ERP", "AGV", "Smart Warehouse", "JavaScript"]
+    },
+    {
+      "company": "PT. Elistec Informatika Utama",
+      "lane": "software",
+      "meta": "Full-time · Central Jakarta, Indonesia · Hybrid",
+      "roles": [
+        { "title": "Software and Automation Developer", "short": "Elistec", "start": "2024-02", "end": "2024-10" }
+      ],
+      "highlights": [
+        "Analyzed client business processes to remove inefficiencies before automating them.",
+        "Designed and built RPA bots on Nintex.",
+        "Built features and fixed issues in client software to spec and quality standards."
+      ],
+      "tags": ["RPA", "Nintex", "Process Analysis", "Python", "SQL Server"]
+    },
+    {
+      "company": "Hacktiv8",
+      "lane": "software",
+      "meta": "Career break · Bekasi, Indonesia",
+      "roles": [
+        { "title": "Immersive Full-Stack JavaScript Bootcamp", "short": "Hacktiv8", "start": "2023-04", "end": "2023-09" }
+      ],
+      "highlights": [
+        "Took six months to move from technology user to builder: web and mobile, back end and front end."
+      ],
+      "tags": ["JavaScript", "React.js", "Vue.js", "Full-Stack"]
+    },
+    {
+      "company": "PT. Maybank Indonesia Finance",
+      "lane": "business",
+      "meta": "Full-time · Bekasi, Indonesia · On-site",
+      "roles": [
+        { "title": "Consumer Loan Executive", "short": "Maybank", "start": "2022-02", "end": "2023-03" }
+      ],
+      "highlights": [
+        "Acquired new mortgage debtors through partnerships with developers and property agents.",
+        "Kept the loan process in line with policy and regulation."
+      ],
+      "tags": ["Credit Analysis", "Credit Risk Management"]
+    },
+    {
+      "company": "Fish Organic",
+      "lane": "business",
+      "meta": "Self-employed · Jakarta, Indonesia",
+      "roles": [
+        { "title": "Founder / Co-Owner", "short": "Fish Organic", "start": "2022-02", "end": "2023-01" }
+      ],
+      "highlights": [
+        "Led technology for customers, suppliers and partners to improve business efficiency.",
+        "Handled internal IT operations, including application and software design."
+      ],
+      "tags": ["Product Marketing", "Vendor Relations"]
+    },
+    {
+      "company": "Agility",
+      "lane": "business",
+      "meta": "Contract · Jakarta, Indonesia · On-site",
+      "roles": [
+        { "title": "Logistics Operation Staff", "short": "Agility", "start": "2021-12", "end": "2022-02" }
+      ],
+      "highlights": [
+        "Managed the Nokia BTS shipment project: vendors, customers, shipment tracking and system issues.",
+        "Wrote daily delivery reports and kept lead times for every shipment."
+      ],
+      "tags": ["Warehouse Operations", "3PL"]
+    },
+    {
+      "company": "Repeat Jakarta",
+      "lane": "business",
+      "meta": "Self-employed · Jakarta, Indonesia",
+      "roles": [
+        { "title": "Founder / Owner", "short": "Repeat Jakarta", "start": "2020-07", "end": "2021-11" }
+      ],
+      "highlights": [
+        "Ran daily sales and the supply chain.",
+        "Managed financial risk, the production line and operational efficiency."
+      ],
+      "tags": ["Food Manufacturing", "F&B Operations"]
+    },
+    {
+      "company": "Pusat Kinerja Bangunan dan Kota (Kinerja)",
+      "lane": "engineering",
+      "meta": "Freelance · Bandung, Indonesia · On-site",
+      "roles": [
+        { "title": "Instrumentation Engineer", "short": "Kinerja", "start": "2019-08", "end": "2019-09" }
+      ],
+      "highlights": [
+        "Part of the Istiqlal Mosque renovation team, monitoring temperature, humidity and air flow.",
+        "Assembled and maintained instrumentation devices."
+      ],
+      "tags": ["Electronic Instrumentation", "2D CAD"]
+    },
+    {
+      "company": "BPPT (Agency for the Assessment and Application of Technology)",
+      "lane": "engineering",
+      "meta": "Internship · Serpong, Indonesia · On-site",
+      "roles": [
+        { "title": "Material Instrumentation and Sensor Engineer", "short": "BPPT", "start": "2018-05", "end": "2018-07" }
+      ],
+      "highlights": [
+        "Studied anomalies in MQ-7 gas sensor output during electrical and gas tests.",
+        "Designed a ZnO substrate heater with its software interface."
+      ],
+      "tags": ["Electronic Instrumentation", "Sensors", "C#"]
+    },
+    {
+      "company": "Telkom University",
+      "lane": "engineering",
+      "meta": "Contract · Bandung, Indonesia · On-site",
+      "roles": [
+        { "title": "Basic Physics Laboratory Assistant", "short": "Telkom Univ.", "start": "2016-12", "end": "2018-05" }
+      ],
+      "highlights": [
+        "Taught basic physics practicums, from classical mechanics to basic electronics.",
+        "Researched practicum apparatus design in the R&D division."
+      ],
+      "tags": ["Teaching", "Experimental Physics"]
+    }
+  ]
+}

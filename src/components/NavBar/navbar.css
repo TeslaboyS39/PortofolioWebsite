@@ -89,7 +89,7 @@
     background: rgb(30,30,30);
 }
 
-@media screen and (max-width:720px) {
+@media screen and (max-width:840px) {
     .mobMenu {
         display: flex;
     }

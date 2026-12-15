@@ -70,7 +70,7 @@
     padding: 0.25rem;
 }
 
-#clients{
+#mySkills{
     /* Without an explicit width, #contactPage's align-items:center lets this size to the
        marquee's content (~64rem), overflowing phones and zooming the whole page out. */
     width: 100%;

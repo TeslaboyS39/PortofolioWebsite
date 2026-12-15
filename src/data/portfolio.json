@@ -3,6 +3,7 @@
     "img": "crm-msf.webp",
     "name": "MSF CRM — Fleet Customer CRM",
     "url": "",
+    "demo": "https://crm-fms.pages.dev/",
     "tags": [
       "JavaScript",
       "Tailwind CSS",
@@ -28,6 +29,7 @@
     "img": "elevation-finder-pro.webp",
     "name": "Elevation Finder Pro",
     "url": "https://github.com/TeslaboyS39/elevation-finder",
+    "demo": "https://elevation-msf.netlify.app/",
     "tags": [
       "JavaScript",
       "Chart.js",
@@ -39,6 +41,7 @@
     "img": "w-checker.webp",
     "name": "W-Checker",
     "url": "https://github.com/TeslaboyS39/w-checker",
+    "demo": "https://w-checker-msf.netlify.app/",
     "tags": [
       "JavaScript",
       "MapLibre",
@@ -72,6 +75,7 @@
     "img": "agv-forklift-sim.webp",
     "name": "Forkcast — AGV Forklift & Warehouse Shift Simulation",
     "url": "https://github.com/TeslaboyS39/agv-forklift_sim",
+    "demo": "https://forkcast.fatahillah.workers.dev/",
     "tags": [
       "JavaScript",
       "Three.js",
@@ -162,6 +166,7 @@
     "img": "portal.webp",
     "name": "Portal — Personal Finance & Cash-Flow Analytics",
     "url": "https://github.com/TeslaboyS39/Portal",
+    "demo": "https://portal.scalar-f.my.id/",
     "tags": [
       "EJS",
       "Express",

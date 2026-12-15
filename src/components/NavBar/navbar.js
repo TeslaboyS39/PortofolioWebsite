@@ -35,6 +35,17 @@ const Navbar = () => {
         </Link>
         <Link
           activeClass="active"
+          to="experience"
+          spy={true}
+          smooth={true}
+          offset={-24}
+          duration={500}
+          className="desktopMenuListItem"
+        >
+          Experience
+        </Link>
+        <Link
+          activeClass="active"
           to="works"
           spy={true}
           smooth={true}
@@ -46,7 +57,7 @@ const Navbar = () => {
         </Link>
         <Link
           activeClass="active"
-          to="clients"
+          to="mySkills"
           spy={true}
           smooth={true}
           offset={-24}
@@ -101,6 +112,18 @@ const Navbar = () => {
         </Link>
         <Link
           activeClass="active"
+          to="experience"
+          spy={true}
+          smooth={true}
+          offset={-24}
+          duration={500}
+          className="listItem"
+          onClick={() => setShowMenu(false)}
+        >
+          Experience
+        </Link>
+        <Link
+          activeClass="active"
           to="works"
           spy={true}
           smooth={true}
@@ -113,7 +136,7 @@ const Navbar = () => {
         </Link>
         <Link
           activeClass="active"
-          to="clients"
+          to="mySkills"
           spy={true}
           smooth={true}
           offset={-24}
